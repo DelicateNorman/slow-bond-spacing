@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Diminishing returns from slow-bond separation},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STATISTICAL MECHANICS \quad / \quad EXCLUSION}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\av}[1]{\left\langle#1\right\rangle}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Tr}{\mathbb T}
+\newcommand{\op}{\operatorname{op}}
+\renewcommand{\Tr}{\operatorname{tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\J}{\mathcal J}
+\newcommand{\La}{\Lambda}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cc}{c_*}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\Epi}{\E_\pi}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\jnd}{J_{n,d}}
+{\Huge\bfseries\color{ink}Diminishing returns from separating\\[2pt] two slow bonds\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{A spacing question in driven transport}
+Place two identical slow bonds on a periodic one-way exclusion lattice at half filling. If the bonds are close, the intervening segment can easily fill or empty, blocking one bond or the other. Moving them apart increases the available storage. Does every extra site of separation bring a strictly smaller gain in stationary current?
+
+On $2n$ sites, write $\jnd(r)$ for the current when the directed distance between the slow bonds is $d$. The slow rate is $r$, all others are one. We ask whether
+\[
+ \boxed{\displaystyle
+ 2\jnd(r)>J_{n,d-1}(r)+J_{n,d+1}(r)
+ \quad(2\le d\le 2n-2,\quad 0<r<1)}
+\]
+for every $n\ge2$. By symmetry this includes strict increase up to the antipodes.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{spacing.png}
+\end{center}
+
+We prove the inequalities for every size when $r\le1/(100 n^2)$, and for every $0<r<1$ through twelve sites. We give a uniform error bound for the quadratic current expansion, including an extra term at exactly opposite bonds. The figure shows a particular size. The inequalities for general sizes and rates remain open in this note.
+
+\page{1 \quad Model and claims}
+Label the sites modulo $2n$ by $0,\ldots,2n-1$. There are $n$ particles. At bond $i$, a rate-$r_i$ Poisson clock exchanges the pair $10$ at $(i,i+1)$ for $01$, doing nothing otherwise. All clocks are independent, $r_0=r_d=r$ and all other $r_i=1$. We impose $1\le d\le 2n-1$, $n\ge2$ and $0<r<1$. This continuous-time totally asymmetric simple exclusion process (TASEP) has a unique stationary law $\pi$. Indeed the undirected exchange graph is connected, and the directed graph is balanced in the number of edges entering and leaving each configuration, since $10$ and $01$ occur equally often around a ring. It follows that the graph is strongly connected.
+
+By stationarity of each occupation $\eta_i$ the mean flow
+\[
+ \jnd(r)=r_i\Epi[\eta_i(1-\eta_{i+1})]
+\]
+is the same at every bond. Relabeling the two slow bonds gives $J_{n,d}=J_{n,2n-d}$. Thus we need only $1\le d\le n$. The desired strict concavity is equivalent to
+\[
+ J_{n,2}-J_{n,1}>\cdots>J_{n,n}-J_{n,n-1}>0 ,
+\]
+interpreted as just the last positivity test for $n=2$.
+
+\subt{A uniform expansion}
+For $1\le d\le n$ put
+\[
+ A_d=\frac d{d+1},\qquad
+ C_{n,d}=\frac{(d-1)(3d+4)}{2(d+1)^2}
+  +\ind_{\{d=n\}}\frac{2(d-1)}{(d+1)^2}
+             \frac{\binom{2d-2}{d-1}}{4^{d-1}} .
+\]
+We prove, with no unspecified dependence of the error on the spacing,
+\[
+ 0\le A_d-\frac{\jnd(r)}r,\qquad
+ \left|\frac{\jnd(r)}r-A_d+C_{n,d}r\right|\le2100\,n r^2. \tag{1}
+\]
+For $d<n$, the first two coefficients are due to Szavits Nossan [1], Eq.\ (44), which assumes the strict inequalities $d<N<L-d$ for $N$ particles on $L$ sites. Its stated regime excludes $d=n$. The uniform remainder, the endpoint calculation and the implications for concavity are proved below. At $r=1$ the stationary measure would be uniform at all spacings, so the strict inequalities exclude this boundary.
+
+\page{2 \quad The exact cost of a blocked jump}
+Let $A$ be the segment from site 1 to $d$ and $B$ the segment from $d+1$ around the ring to 0. The count $k$ in $A$ lies between 0 and $d$. Let $b_+$ and $b_-$ be the indicators that jumps at 0 and $d$, respectively, are possible. These jumps increase or decrease $k$ by one. Write the generator as $L_0+rL_1$ where $L_0$ uses only fast bonds and $L_1$ uses the two slow bonds at unit rate.
+
+Define
+\[
+ a_k=\frac{d-k}{d+1},\qquad e_k=\frac{k}{d+1},\qquad
+ F=a_k(1-b_+)+e_k(1-b_-).
+\]
+Stationarity of the set $\{k\le j\}$ implies equality of the two fluxes across its boundary:
+\[
+ \Epi[\ind_{\{k=j\}}b_+]=\Epi[\ind_{\{k=j+1\}}b_-],\qquad 0\le j<d.
+\]
+Since $a_j+e_{j+1}=1$, summing the paired fluxes gives
+\[
+ \Epi F=A_d-\jnd(r)/r. \tag{2}
+\]
+In particular the first bound in (1) holds for every rate. The weights remove the unavoidable failures at the endpoints $k=0,d$.
+
+\subt{Allowing only the fast jumps}
+For each fixed $k$ the two segments settle to a unique configuration $\xi_k$, holes first and particles last on each segment. Every fast jump reduces the number of particle-before-hole pairs by one. The time to settle has finite mean, since a jump has total rate at least one whenever an inversion remains. At $\xi_k$ we have $F=0$.
+
+For a configuration $\eta$, use the process with generator $L_0$ and put
+\[
+ G(\eta)=\E_\eta^{\,0}\int_0^\infty F(\eta(t))\dd t .
+\]
+The finite-state first-step equations give $L_0G=-F$. Stationarity of the full process gives the exact identity
+\[
+ A_d-\jnd(r)/r=r\Epi L_1G . \tag{3}
+\]
+This will isolate the cost of one slow jump before the next rearrangement is complete.
+
+\page{3 \quad A distance from the sorted state}
+For each segment with $H$ holes, count particles in its first $H$ sites. Call these counts $D_A,D_B$, and set $D=D_A+D_B$. They also count holes in the remaining positions. In particular $2D$ is the Hamming distance from $\xi_k$. Fast jumps never increase $D$ and one slow jump increases it by at most two, by the triangle inequality since adjacent sorted states differ in two sites.
+
+\subt{The fast clearing times}
+For the $+$ move with $k<d$, let $i$ be the occupied prefix length of $A$ and $j$ the vacant suffix length of $B$. There is a hole in $A$ and a particle in $B$. Under fast moves alone the first hole of $A$ reaches its first site after $i$ successive independent rate-one exponential waits. The last particle of $B$ reaches its last site after $j$ such waits, independently. These two conditions then persist. Hence the contribution of the $+$ term to $G$ equals
+\[
+ a_k\E\max(S_i,S'_j),
+\]
+where $S_i,S'_j$ are independent sums of $i,j$ unit exponentials, respectively. An empty sum is zero. Use the analogous formula for the $-$ move with $k>0$ by switching the segment roles, now with weight $e_k$. Zero-weight terms contribute zero.
+
+\subt{A bound independent of segment length}
+We have $a_k i\le D_A$. Indeed if $i\le d-k$, the first $i$ particles are counted by $D_A$, and otherwise $D_A=d-k$. Also $a_k j\le3D_B$. This follows immediately if $j\le n-k$, the number of particles of $B$. Otherwise $D_B=n-k\ge d-k$ and $2n-d=d+2(n-d)\le d+2D_B$, so
+\[
+ a_k j\le a_k(d+2D_B)\le3D_B.
+\]
+For the $-$ move use the vacant suffix of $A$ and the occupied prefix of $B$. The corresponding thresholds are $k$ particles of $A$ and $n-d+k$ holes of $B$. The same inequalities hold with $e_k$ in place of $a_k$. Using the sum as an upper bound on the maximum yields
+\[
+ 0\le G\le 2 D_A+6D_B\le6D. \tag{4}
+\]
+\page{4 \quad Why fast sorting is effective}
+We show that in the stationary process
+\[
+ \Epi D\le43\,n r. \tag{5}
+\]
+First fix an arbitrary initial configuration and suppress all slow attempts. Each segment of length $m\le2n$ is sorted by time $8n$ except on an event of probability at most $2^{2m}\ee^{-4n}$.
+
+Here are the details. With $P$ particles and $H$ holes, the slowest initial order under a common set of fast clocks has all the particles first. Indeed the prefix particle counts are then maximal, and an update cannot destroy a componentwise ordering of these counts. At a tied prefix an update reducing the upper count must also reduce the lower one, as follows by looking at the two neighboring prefix counts. The sorted configuration has the minimal prefix counts.
+
+In this worst initial order, label particles from the right by $i=1,\ldots,P$ and holes from the left by $j=1,\ldots,H$. The time of exchanging particle $i$ with hole $j$ is
+\[
+ T_{ij}=\max(T_{i-1,j},T_{i,j-1})+X_{ij}
+\]
+with zero boundary times and independent unit exponentials $X_{ij}$. Indeed the two predecessors clear all objects between that particle and hole, by order preservation of like objects. The pair then stays adjacent until exchanging. Independent exponential timers started when pairs become adjacent give the same rates as the bond clocks. Thus $T_{PH}$ is a maximum of sums along increasing paths, at most $2^m$ paths each using at most $m$ weights. Markov's inequality on each exponential sum with parameter $1/2$ proves the bound. A segment of one kind of object needs no time. Combining both failure probabilities gives at most $2\exp((4\log2-4)n)<1/4$ for $n\ge2$.
+
+Now couple the original process to this fast process for $8n$ time units from a common stationary start. A common fast update sorts two bits and cannot increase Hamming distance. Each slow attempt adds at most two to it, and changes the relevant sorted state by at most two in Hamming distance. If $N$ slow attempts occur, the final value of $D$ is therefore at most the fast process's value plus $2N$. The latter process has $D$ nonincreasing, with conditional probability at least $3/4$ of reaching zero. Taking expectations gives
+\[
+ \Epi D\le\tfrac14\Epi D+32 nr,
+\]
+proving (5).
+
+\page{5 \quad The exceptional contribution at the antipodes}
+Compute $g(k)=(L_1G)(\xi_k)$. A $+$ jump from $\xi_k$ can occur for $k<d$. After it the next $+$ jump carries weight $(d-k-1)/(d+1)$. If this is positive, the occupied prefix in $A$ and vacant suffix in $B$ each have length one, since originally $d-k\ge2$ and $n-k\ge2$. The expected time to clear both is $3/2$.
+
+The reverse bond is immediately available after this $+$ jump if $k>0$. For $k=0$ the newly arriving particle must cross $d-1$ sites of $A$. The $B$ segment already has an empty first site if $n>d$. If $n=d$, the newly created hole must also cross $d-1$ sites of $B$. Thus the reverse bond's contribution for $k=0$ is $M/(d+1)$, where
+\[
+ M=\begin{cases}
+ d-1 & (d<n),\\
+ \E\max(S_{d-1},S'_{d-1}) & (d=n).
+ \end{cases}
+\]
+Interchanging particles and holes and reversing each segment swaps $+$ with $-$ and $k$ with $d-k$. Since $G(\xi_k)=0$, adding both contributions gives
+\[
+ g(k)=
+ \frac{3}{2(d+1)}[(d-k-1)_++(k-1)_+]
+ +\frac{M}{d+1}(\ind_{\{k=0\}}+\ind_{\{k=d\}}).
+\]
+Here $v_+=\max(0,v)$. This includes $d=1$ with $g$ identically zero.
+
+\subt{Expected maximum}
+For $m\ge1$, the joint density of two independent sums shows by change of variables that $S_m+S'_m$ and $V=S_m/(S_m+S'_m)$ are independent, with mean of the former $2m$ and density of the latter proportional to $[v(1-v)]^{m-1}$. Integrating $|2v-1|$ by differentiating $[v(1-v)]^m$ on each half gives
+\[
+ \E|2V-1|=4^{-m}\binom{2m}{m},\qquad
+ \E\max(S_m,S'_m)=m\left(1+4^{-m}\binom{2m}{m}\right).
+\]
+Averaging $g$ uniformly over $k=0,\ldots,d$ now gives $C_{n,d}$ in (1). At $d=n$ the extra term is of order $n^{-3/2}$ by Stirling's formula.
+
+\page{6 \quad Uniform remainder and strict differences}
+Write $\pi_k$ for the probability of count $k$. The flux equality in Section 2 implies
+\[
+ \sum_{k=0}^{d-1}|\pi_k-\pi_{k+1}|\le2\PP_\pi(D>0)\le 2\Epi D .
+\]
+Indeed each difference is the difference of the failed-attempt probabilities on the two sides of that cut, and neither failure occurs in a sorted state at that cut. Hence each $\pi_k$ is within $2\Epi D$ of the uniform mean. The formula for $g$ is a constant plus $(3/2+M)/(d+1)$ times the sum of the two endpoint indicators, and this coefficient is at most two. Thus $|\Epi g(k)-C_{n,d}|\le8\Epi D$.
+
+Away from the sorted states, $D\ge1$. By (4) and the change in $D$ at a jump, $|L_1G|\le12(D+2)\le36D$, using nonnegativity of $G$. As $0\le g(k)\le4$, we have $|L_1G-g(k)|\le40D$, including at $D=0$ by definition. Combining with (3) and (5) proves (1), since $48\cdot43<2100$.
+
+\subt{A size-dependent interval of rates}
+Write $C_d^\circ=3/2-5/(2(d+1))-1/(d+1)^2$ for the part of $C_{n,d}$ without the endpoint correction. For $2\le d<n$ let $\mathcal D f_d=2f_d-f_{d-1}-f_{d+1}$. With $x=d+1\ge3$, direct subtraction gives
+\[
+ \mathcal D A_d=\frac{2}{(x-1)x(x+1)}\ge\frac{2}{n^3},\qquad
+ \frac{\mathcal D C_d^\circ}{\mathcal D A_d}
+ =\tfrac52+\frac{3x^2-1}{x(x^2-1)}\le4.
+\]
+The positive correction to $C_{n,n}$ helps this inequality for the current at $d=n-1$. Thus $\mathcal D J_{n,d}/r\ge(1-4r)2/n^3-8400nr^2>0$ for $0<r\le1/(100n^2)$.
+
+At the last spacing, $C_n^\circ-C_{n-1}^\circ\le4/[n(n+1)]$ and the extra correction is at most $2/(n+1)$. Hence on the same interval
+\[
+ \frac{J_{n,n}-J_{n,n-1}}r\ge
+ \frac{1-4r}{n(n+1)}-\frac{2r}{n+1}-4200nr^2>0 .
+\]
+For example, multiplying by $n^2$ leaves a first term at least $0.99\cdot2/3$ and losses totaling at most $0.02+0.42/n$. This finishes the all-size argument.
+\page{7 \quad An exact check through twelve sites}
+For sizes $2n=4,6,8,10,12$ we prove all the desired inequalities on the full rate interval. This part is computer-assisted. We reduce every comparison to an integer polynomial with strictly positive coefficients after removing a double zero. Neither an extrapolation in size nor sampling a grid of slow rates is needed for these finite statements.
+
+\subt{Combining equivalent states}
+Use the involution
+\[
+ \eta_i\longmapsto 1-\eta_{d+1-i}
+\]
+with indices modulo $2n$. This reflection and particle-hole exchange maps a possible jump at $i$ to one at $d-i$, with the same rate. The total number $s_i$ of possible slow jumps at a state, now using $i$ as a state index, is invariant on each orbit. Pick a representative of each orbit. From this representative list all possible jumps, recording destination orbit and whether the jump is slow. The orbit process is Markov since rates to each other orbit are independent of the representative. Its stationary law is the image of the original one. Keep multiplicities and include jumps within the same orbit when counting $s_i$, even though such jumps do not affect the orbit generator.
+
+Let $M$ be the negative row generator of this reduced chain, with nonpositive off-diagonals. In the version for $D(r)$ replace column zero by ones, and for $U(r)$ replace it by the column of $s_i$. Write $D,U$ for the respective determinants. Then
+\[
+ \jnd(r)=\frac r2\,\frac{U(r)}{D(r)} .
+\]
+Indeed the cofactors of column zero are directed spanning tree weights rooted at their respective row indices, by the matrix-tree theorem and vanishing row sums. The normalized weights give the stationary law, and each slow bond has the same mean flow. Here $D$ denotes a polynomial, separate from the distance in Section 3.
+
+\subt{Positive coefficients before differencing}
+Both determinants have nonnegative integer coefficients in $r$ by the trees, and $D(r)>0$ for $r>0$ by irreducibility. These properties also permit exact recovery of the polynomials by arithmetic with small primes.
+
+\page{8 \quad Computing all coefficients}
+For either determinant, let $M_*$ denote the matrix after column replacement at rate one. Let $E$ select the coordinate columns corresponding to rows with nonzero slow dependence, and let $L$ hold those rows of the rate derivative. Our determinant is
+\[
+ \det(M_*+(r-1)EL)=
+ \det M_*\cdot\det(I+(r-1)LM_*^{-1}E).
+\]
+This follows by eliminating the blocks in either order in a block determinant. The last determinant's coefficients in $r-1$ are the reversed characteristic polynomial coefficients of $LM_*^{-1}E$ with alternating signs. The code uses arithmetic modulo successive distinct primes, checking that $\det M_*$ is invertible in each case.
+
+For $m$ orbits let $l_i$ be the sum of all outgoing rates at orbit $i$ evaluated at $r=2$, counting even jumps that keep the same orbit. Since each $l_i\ge1$, both determinants at $r=2$ are at most
+\[
+ B=2m\prod_i l_i.
+\]
+In fact for each root, independently choosing an outgoing jump at every other vertex overcounts its trees, and the replaced entry is at most two. Writing $r=1+t$ gives nonnegative integer coefficients in $t$ whose sum is the value at $r=2$. Once the product of primes exceeds $B$, each coefficient in $[0,B]$ is therefore determined uniquely by its residues. We then substitute $t=r-1$ exactly.
+
+\subt{Comparing neighboring spacings}
+For fixed $n$ write $R_d=U_d/D_d$. Form the differences
+\[
+ 2R_d-R_{d-1}-R_{d+1}\quad(2\le d<n),\qquad
+ R_n-R_{n-1}.
+\]
+Let $Z$ be the numerator after clearing the positive product of the two or three denominators in the corresponding expression. Without canceling any common factor, compute the integer coefficients of
+\[
+ W(x)=(1+x)^{\deg Z}Z\big(1/(1+x)\big).
+\]
+The substitution covers precisely $0<r<1$ as $x$ ranges over all positive numbers. The missing common factor $r/2$ in the current is strictly positive.
+
+\page{9 \quad Signs and independent checks}
+For every comparison the constant and linear coefficients of $W$ vanish and every coefficient from degree two through its degree is strictly positive. Thus every desired difference is positive throughout the open interval. The double zero at $x=0$ agrees with spacing independence through first order at the homogeneous point. Here are the degrees of $W$ in order of increasing $d$, followed by the last spacing comparison:
+\begin{center}
+\begin{tabular}{rl}
+\toprule
+Sites & Degrees\\\midrule
+4 & 2\\
+6 & 14, 8\\
+8 & 53, 50, 32\\
+10 & 191, 183, 178, 119\\
+12 & 691, 662, 653, 659, 436\\
+\bottomrule
+\end{tabular}
+\end{center}
+The stored data contain $U,D$ for all 20 pairs $(n,d)$. The verifier recomputes each determinant by the preceding procedure and requires coefficientwise equality before testing signs. It also checks $\jnd(1)=n/[2(2n-1)]$, the uniform-law probability of a $10$ pair, and both coefficients in (1) by direct division at zero after removing common powers.
+
+\subt{A different computation}
+The independent script keeps all labeled configurations. It solves stationary balance with one normalization row at three rational rates by finite-field arithmetic, and checks a single bond current against the proposed rational function. These are consistency checks at selected rates. Proof over the interval uses the reconstructed polynomial signs.
+
+The same script checks the fast clearing formula by direct recursion over fast transitions. For a state with $l>0$ available fast jumps this recursion gives $G=(F+\sum G_{\rm next})/l$, since the mean first waiting time is $1/l$. The boundary value is zero in the sorted states. We compare the result with the expected maximum in Section 3 using the recursion
+\[
+ H(i,j)=\frac{1+H(i-1,j)+H(i,j-1)}2
+ \quad(i,j>0),\qquad H(i,0)=i,\quad H(0,j)=j .
+\]
+Here $H(i,j)=\E\max(S_i,S'_j)$, obtained by exposing the first of two exponential clocks. The script also checks (4) at every state and the exceptional coefficient from the sorted states.
+\page{10 \quad A second bound for fixed separation}
+The strong-slowing estimate in Section 6 deteriorates with system size even for fixed $d$. We give a separate bound. For $1\le d\le n$, put $B_n=n/[2(2n-1)]$. Then
+\[
+ \frac1{A_d}+\frac{C_{n,d}}{A_d^2}r
+ \le \frac{r}{\jnd(r)}
+ \le\frac{1-r}{A_d}+\frac{r}{B_n}.\tag{6}
+\]
+In particular, the reciprocal current in units of the slow rate admits bounds uniform in $n$.
+
+\subt{Convexity of waiting time}
+Fix an initial configuration $\eta$. Divide every jump rate by $r$, so slow rates become one and fast rates $1/r$. Write $T_i(m)$ for the time of jump number $m$ across bond $i$ and set $T_i(0)=0$. With independent mean-one exponential variables $X_{i,m}$ and $w_i=1$ at slow bonds, $w_i=r$ at fast bonds, we have
+\[
+ T_i(m)=w_i X_{i,m}+\max\left\{
+ T_i(m-1),\ T_{i-1}(m-\eta_i),\
+ T_{i+1}(m-1+\eta_{i+1})\right\}.
+\]
+Indeed after $m-1$ departures, occupation of the initial site of this bond requires at least $m-\eta_i$ arrivals. A vacancy at the next site requires at least $m-1+\eta_{i+1}$ departures there. Once enabled the jump remains enabled, so restarting an independent exponential timer at this time has the correct law.
+
+Dependencies at fixed $m$ do not form cycles. A two-cycle would require the shared initial occupation to be both zero and one. A longer simple cycle must go around the ring, requiring a constant configuration. This proves by induction that each $T_i(m)$ is convex in $r$ for a common realization of the exponentials. For any fixed $r>0$, $T_i(m)/m\to r/\jnd(r)$ almost surely by the ergodic theorem for the finite chain and the law of large numbers for its jump counts. Applying this convergence at any three fixed rates proves convexity of the limit.
+
+Equation (1) identifies its continuous extension and right derivative at zero. The tangent there and the chord to rate one give (6).
+
+\page{11 \quad Consequences and the open comparison}
+Since $1/B_n-1/A_d<3$, the right side of (6) gives
+\[
+ 0\le A_d-\jnd(r)/r<3r .
+\]
+For $2\le d<n$, bounding the middle current below and its neighbors above proves strict concavity at this spacing whenever
+\[
+ 0<r\le\frac{1}{3d(d+1)(d+2)} .
+\]
+At $d=n$ the same argument proves $J_{n,n}>J_{n,n-1}$ for $r\le 1/[3n(n+1)]$. These bounds may be combined with Section 6. Convexity in the rate does not compare slopes of the different spacing curves. At moderate rates the intervals allowed by (6) can overlap widely.
+
+\subt{What would settle the problem?}
+The finite coefficient inequalities in Section 9 suggest looking for a comparison between the directed spanning trees for different spacings. All the individual polynomials have nonnegative coefficients, but the differences involve subtraction. Their nonnegativity after transformation is only verified here through $n=6$. Even a failure of that coefficient test would leave the sign on positive $x$ to be decided.
+
+A counterexample can be given by a finite $n,d$ and a rate in $(0,1)$ together with nonpositive current difference. Strict reversal would persist at some rational rate by continuity. For fixed size all rates enter polynomially in the generator, so even a zero without sign change could be certified as a real algebraic root with a rational isolating interval. A positive solution must address every spacing and size, including weak slowing arbitrarily close to one.
+
+\subt{Scope}
+The setting fixes half filling, finite periodic geometry and two equal defects. Open boundaries, extended particles or unequal rates change the count dynamics. There is no interchange of the large-system and small-rate limits in the argument. All currents refer to mean flow per bond in continuous time.
+\page{12 \quad Sources and comparison with earlier work}
+\begin{enumerate}
+\item J.\ Szavits Nossan, \href{https://arxiv.org/abs/1305.0376v1}{Disordered exclusion process revisited: some exact results in the low-current regime}, Section 4.2, Eq.\ (44). This is the direct source for the periodic expansion when $d<n$. The paper develops the blocked-state description and discusses earlier work on the leading coefficient. Our finite-error argument uses the exact failed-jump cost (2).
+\item J.\ J.\ Dong, B.\ Schmittmann and R.\ K.\ P.\ Zia, \href{https://arxiv.org/abs/0710.3865v1}{Inhomogeneous exclusion processes with extended objects: The effect of defect locations}. This includes separation effects on the current in open systems and numerical evidence for stronger suppression when defects are close.
+\item N.\ Sarkar and A.\ Basu, \href{https://arxiv.org/abs/1403.1018v3}{Generic nonequilibrium steady states in asymmetric exclusion processes on a ring with bottlenecks}. This work considers two point bottlenecks on a ring and examines stationary density profiles and domain walls. A coarse-grained profile can miss finite-size differences of currents at neighboring spacings.
+\item A.\ Goswami, R.\ Chatterjee and S.\ Mukherjee, \href{https://arxiv.org/abs/2402.08499v3}{Defect versus defect: stationary states of single file marching in periodic landscapes with road blocks}. This compares a point defect and an extended one.
+\item R.\ Basu, V.\ Sidoravicius and A.\ Sly, \href{https://arxiv.org/abs/1408.3464v3}{Last Passage Percolation with a Defect Line and the Solution of the Slow Bond Problem}. For background on the exponential waiting-time representation and the effect of a single weak defect in infinite volume.
+\end{enumerate}
+
+We have not located the stated strict finite-ring concavity question or a solution in these sources. Physics Commons \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4168}{PC-90580} concerns the scale of the current loss for one weak slow bond. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/4479}{PC-90603} concerns a multi-floor process. The comparison here changes the distance between two equal point defects by one lattice spacing.
+
+\subt{Credit}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, 50\% each, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, computation, verification, graphics and writing.
+\end{document}

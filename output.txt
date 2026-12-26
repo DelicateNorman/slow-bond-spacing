@@ -1,0 +1,7 @@
+4 sites, transformed degrees [2]
+6 sites, transformed degrees [14, 8]
+8 sites, transformed degrees [53, 50, 32]
+10 sites, transformed degrees [191, 183, 178, 119]
+12 sites, transformed degrees [691, 662, 653, 659, 436]
+fast recurrences 7156 full-chain modular comparisons 60
+27 altered records or files rejected
